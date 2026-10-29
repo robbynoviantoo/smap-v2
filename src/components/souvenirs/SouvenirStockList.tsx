@@ -177,14 +177,14 @@ export default function SouvenirStockList({
       {/* Desktop Table View (>= md) */}
       <div className="hidden md:block w-full overflow-hidden rounded-2xl border border-gray-200 bg-white dark:border-gray-800 dark:bg-white/[0.03] shadow-sm">
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs">
+          <table className="w-full text-left text-xs min-w-[620px]">
             <thead>
               <tr className="border-b border-gray-100 dark:border-gray-800 bg-gray-50/70 dark:bg-gray-800/40 text-gray-500 dark:text-gray-400 font-semibold uppercase tracking-wider">
-                <th className="py-3.5 pl-5 pr-3">Souvenir</th>
-                <th className="py-3.5 px-3">Sisa Stok</th>
-                <th className="py-3.5 px-3">Stok Awal</th>
-                <th className="py-3.5 px-3">Deskripsi / Keterangan</th>
-                <th className="py-3.5 pl-3 pr-5 text-right">{t('common.actions')}</th>
+                <th className="py-3.5 pl-5 pr-3 min-w-[200px]">Souvenir</th>
+                <th className="py-3.5 px-3 min-w-[105px]">Sisa Stok</th>
+                <th className="py-3.5 px-3 min-w-[95px]">Stok Awal</th>
+                <th className="py-3.5 px-3 min-w-[160px]">Deskripsi / Keterangan</th>
+                <th className="py-3.5 pl-3 pr-5 text-right min-w-[160px]">{t('common.actions')}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-100 dark:divide-gray-800">
@@ -229,17 +229,17 @@ export default function SouvenirStockList({
                           </div>
                         )}
 
-                        <div>
-                          <div className="font-bold text-sm text-gray-900 dark:text-white flex items-center gap-2">
-                            <span>{title}</span>
+                        <div className="min-w-0">
+                          <div className="font-bold text-sm text-gray-900 dark:text-white flex flex-wrap items-center gap-1.5">
+                            <span className="truncate max-w-[160px] sm:max-w-[200px]" title={title}>{title}</span>
                             {isEmpty && (
-                              <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-300">
+                              <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-300 shrink-0">
                                 Habis
                               </span>
                             )}
                             {!isEmpty && isLow && (
-                              <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300">
-                                Stok Rendah (&lt;20)
+                              <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300 shrink-0">
+                                &lt;20
                               </span>
                             )}
                           </div>

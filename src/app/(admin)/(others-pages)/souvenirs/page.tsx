@@ -185,69 +185,69 @@ export default function SouvenirsPage() {
       </div>
 
       {/* Metrics Row (4 Cards) */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        {/* Card 1: Total Stok Tersedia */}
-        <div className="p-5 bg-white dark:bg-white/[0.03] border border-gray-200 dark:border-gray-800 rounded-2xl shadow-2xs flex items-center justify-between">
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+        {/* Total Stock Items */}
+        <div className="p-4 sm:p-5 bg-white dark:bg-white/[0.03] border border-gray-200 dark:border-gray-800 rounded-2xl shadow-2xs flex items-center justify-between">
           <div>
-            <span className="text-xs font-medium text-gray-500 dark:text-gray-400">Total Stok Fisik</span>
-            <h4 className="text-2xl font-bold text-gray-900 dark:text-white mt-1">
+            <span className="text-xs font-medium text-gray-500 dark:text-gray-400">Total Stok Fisik Tersedia</span>
+            <h4 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white mt-1">
               {(summary.data?.data?.available ?? 0).toLocaleString()} <span className="text-xs font-normal text-gray-400">pcs</span>
             </h4>
           </div>
-          <div className="w-11 h-11 rounded-xl bg-emerald-50 dark:bg-emerald-900/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+          <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-brand-50 dark:bg-brand-900/20 text-brand-600 dark:text-brand-400 flex items-center justify-center shrink-0">
             <Package className="w-5 h-5" />
           </div>
         </div>
 
-        {/* Card 2: Varian Terdaftar */}
+        {/* Total Unique Varieties */}
         <Link
           href="/souvenirs/names"
-          className="p-5 bg-white dark:bg-white/[0.03] border border-gray-200 dark:border-gray-800 rounded-2xl shadow-2xs flex items-center justify-between hover:border-brand-300 dark:hover:border-brand-700 transition-all group"
+          className="p-4 sm:p-5 bg-white dark:bg-white/[0.03] border border-gray-200 dark:border-gray-800 rounded-2xl shadow-2xs flex items-center justify-between hover:border-brand-300 dark:hover:border-brand-700 transition-all group"
         >
           <div>
             <span className="text-xs font-medium text-gray-500 dark:text-gray-400">Varian Merchandise</span>
-            <h4 className="text-2xl font-bold text-gray-900 dark:text-white mt-1 group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">
+            <h4 className="text-xl sm:text-2xl font-bold text-brand-600 dark:text-brand-400 mt-1 group-hover:text-brand-700 transition-colors">
               {summary.data?.data?.variants ?? items.length} <span className="text-xs font-normal text-gray-400">item</span>
             </h4>
           </div>
-          <div className="w-11 h-11 rounded-xl bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400 flex items-center justify-center">
+          <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
             <Tag className="w-5 h-5" />
           </div>
         </Link>
 
-        {/* Card 3: Stok Menipis (<20 pcs) */}
+        {/* Low Stock Warning */}
         <div
           onClick={() => setStockFilter(stockFilter === 'low' ? '' : 'low')}
-          className={`p-5 rounded-2xl border transition-all cursor-pointer shadow-2xs flex items-center justify-between ${
+          className={`p-4 sm:p-5 rounded-2xl border transition-all cursor-pointer shadow-2xs flex items-center justify-between ${
             stockFilter === 'low'
               ? 'bg-amber-50/70 border-amber-300 dark:bg-amber-950/30 dark:border-amber-700 ring-2 ring-amber-400/20'
-              : 'bg-white dark:bg-white/[0.03] border-gray-200 dark:border-gray-800 hover:border-amber-300 dark:hover:border-amber-700'
+              : 'bg-white dark:bg-white/[0.03] border-gray-200 dark:border-gray-800 hover:border-amber-300'
           }`}
-          title="Klik untuk filter stok rendah"
+          title="Klik untuk filter stok menipis"
         >
           <div>
-            <span className="text-xs font-medium text-gray-500 dark:text-gray-400">Stok Rendah (&lt;20)</span>
-            <h4 className="text-2xl font-bold text-amber-600 dark:text-amber-400 mt-1">
+            <span className="text-xs font-medium text-gray-500 dark:text-gray-400">Stok Rendah (&lt;20 pcs)</span>
+            <h4 className="text-xl sm:text-2xl font-bold text-amber-600 dark:text-amber-400 mt-1">
               {summary.data?.data?.low_stock ?? 0} <span className="text-xs font-normal text-gray-400">item</span>
             </h4>
           </div>
-          <div className="w-11 h-11 rounded-xl bg-amber-50 dark:bg-amber-900/20 text-amber-600 dark:text-amber-400 flex items-center justify-center">
+          <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-amber-50 dark:bg-amber-900/20 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
             <AlertTriangle className="w-5 h-5" />
           </div>
         </div>
 
-        {/* Card 4: Distribusi Berjalan */}
+        {/* On-Going Distributions */}
         <Link
           href="/souvenirs/transactions?status=open"
-          className="p-5 bg-white dark:bg-white/[0.03] border border-gray-200 dark:border-gray-800 rounded-2xl shadow-2xs flex items-center justify-between hover:border-purple-300 dark:hover:border-purple-700 transition-all group"
+          className="p-4 sm:p-5 bg-white dark:bg-white/[0.03] border border-gray-200 dark:border-gray-800 rounded-2xl shadow-2xs flex items-center justify-between hover:border-purple-300 dark:hover:border-purple-700 transition-all group"
         >
           <div>
             <span className="text-xs font-medium text-gray-500 dark:text-gray-400">Distribusi On-Going</span>
-            <h4 className="text-2xl font-bold text-purple-600 dark:text-purple-400 mt-1 group-hover:text-purple-700 transition-colors">
+            <h4 className="text-xl sm:text-2xl font-bold text-purple-600 dark:text-purple-400 mt-1 group-hover:text-purple-700 transition-colors">
               {summary.data?.data?.open_distributions ?? 0} <span className="text-xs font-normal text-gray-400">acara</span>
             </h4>
           </div>
-          <div className="w-11 h-11 rounded-xl bg-purple-50 dark:bg-purple-900/20 text-purple-600 dark:text-purple-400 flex items-center justify-center">
+          <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-purple-50 dark:bg-purple-900/20 text-purple-600 dark:text-purple-400 flex items-center justify-center shrink-0">
             <ArrowUpRight className="w-5 h-5" />
           </div>
         </Link>
@@ -278,7 +278,7 @@ export default function SouvenirsPage() {
       )}
 
       {/* Main Grid: Left Table, Right Recent Restock Receipts */}
-      <div className="grid min-w-0 gap-6 xl:grid-cols-[minmax(0,1fr)_340px]">
+      <div className="grid min-w-0 gap-6 2xl:grid-cols-[minmax(0,1fr)_340px]">
         <div className="min-w-0 space-y-4">
           {/* Filter toolbar */}
           <div className="flex flex-wrap items-center justify-between gap-3 p-4 bg-white dark:bg-white/[0.03] border border-gray-200 dark:border-gray-800 rounded-2xl shadow-sm">
