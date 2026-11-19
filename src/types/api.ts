@@ -55,6 +55,8 @@ export interface Asset {
   unit?: string;
   status: 'good' | 'maintenance' | 'broken' | string;
   available_status: 'available' | 'borrowed' | string;
+  image?: string | null;
+  image_url?: string | null;
   photo?: string;
   photo_url?: string;
   images?: string[];

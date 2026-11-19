@@ -190,9 +190,9 @@ export default function AssetDetailModal({
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {/* Photo Column */}
               <div className="flex flex-col items-center justify-center p-3 bg-gray-50 dark:bg-gray-800/30 rounded-xl border border-gray-100 dark:border-gray-800">
-                {asset.photo_url ? (
+                {(asset.image_url || asset.photo_url) ? (
                   <img
-                    src={asset.photo_url}
+                    src={asset.image_url || asset.photo_url}
                     alt={asset.name}
                     className="w-full h-44 object-cover rounded-lg"
                   />

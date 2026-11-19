@@ -61,9 +61,9 @@ export default function AssetGridView({
             <div>
               {/* Image & Quick Badges */}
               <div className="relative w-full h-36 bg-gray-50 dark:bg-gray-900/60 rounded-xl overflow-hidden mb-3 border border-gray-100 dark:border-gray-700/50 flex items-center justify-center">
-                {asset.photo_url ? (
+                {(asset.image_url || asset.photo_url) ? (
                   <img
-                    src={asset.photo_url}
+                    src={asset.image_url || asset.photo_url}
                     alt={asset.name}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                   />

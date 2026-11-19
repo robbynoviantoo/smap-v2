@@ -89,7 +89,7 @@ export default function AssetFormModal({
       setLastMaintenance(initialData.last_maintenance || "");
       setNextMaintenance(initialData.next_maintenance || "");
       setRemarks(initialData.remarks || "");
-      setImagePreview(initialData.photo_url || null);
+      setImagePreview(initialData.image_url || initialData.photo_url || null);
     } else {
       setName("");
       setAssetModel("");
