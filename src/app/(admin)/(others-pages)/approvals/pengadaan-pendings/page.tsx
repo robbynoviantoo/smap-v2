@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import { usePengadaanApprovals } from '@/hooks/api/useApprovals';
+import { useApprovalAccess } from '@/hooks/api/useApprovalAccess';
 import { useTranslation } from '@/context/LanguageContext';
 import ApprovalTabs from '@/components/approvals/ApprovalTabs';
 import RejectReasonModal from '@/components/approvals/RejectReasonModal';
@@ -22,6 +23,7 @@ import {
 
 export default function PengadaanPendingsPage() {
   const { t } = useTranslation();
+  const canApprove = useApprovalAccess('pengadaan');
   const [status, setStatus] = useState<string>('pending');
   const [search, setSearch] = useState<string>('');
   const [page, setPage] = useState<number>(1);
@@ -45,6 +47,7 @@ export default function PengadaanPendingsPage() {
   });
 
   const handleApprove = async (item: PengadaanAssetPending) => {
+    if (!canApprove) return;
     const confirmed = await alert.confirm(
       'Setujui Request Pengadaan?',
       `Pengadaan "${item.name}" sebanyak ${item.qty} ${item.unit} akan disetujui dan masuk ke proses pemesanan (Pre Order).`
@@ -60,7 +63,7 @@ export default function PengadaanPendingsPage() {
   };
 
   const handleRejectConfirm = async (reason: string) => {
-    if (!rejectItem) return;
+    if (!canApprove || !rejectItem) return;
     try {
       await reject({ id: rejectItem.id, reason });
       alert.success('Pengajuan pengadaan berhasil ditolak.');
@@ -222,7 +225,7 @@ export default function PengadaanPendingsPage() {
                           <Eye className="w-4 h-4" />
                         </button>
 
-                        {item.status === 'pending' ? (
+                        {canApprove && item.status === 'pending' ? (
                           <>
                             <button
                               onClick={() => handleApprove(item)}
@@ -241,7 +244,7 @@ export default function PengadaanPendingsPage() {
                             </button>
                           </>
                         ) : (
-                          <span className="text-[11px] text-gray-400">
+                          item.status !== 'pending' && <span className="text-[11px] text-gray-400">
                             Diproses oleh {item.reviewer?.first_name || 'Superadmin'}
                           </span>
                         )}
@@ -274,19 +277,19 @@ export default function PengadaanPendingsPage() {
         isOpen={Boolean(selectedDetail)}
         item={selectedDetail}
         onClose={() => setSelectedDetail(null)}
-        onApprove={(item) => {
+        onApprove={canApprove ? (item) => {
           setSelectedDetail(null);
           handleApprove(item);
-        }}
-        onReject={(item) => {
+        } : undefined}
+        onReject={canApprove ? (item) => {
           setSelectedDetail(null);
           setRejectItem(item);
-        }}
+        } : undefined}
       />
 
       {/* Reject Modal */}
       <RejectReasonModal
-        isOpen={Boolean(rejectItem)}
+        isOpen={canApprove && Boolean(rejectItem)}
         title={rejectItem?.name || 'Pengadaan'}
         onClose={() => setRejectItem(null)}
         onSubmit={handleRejectConfirm}

@@ -120,7 +120,6 @@ export default function AppSidebar() {
           icon: <CheckCircleIcon />,
           ping: totalPending > 0,
           count: totalPending,
-          roles: ["admin-approve", "superadmin"],
           subItems: [
             {
               name: t("nav.approval_asset"),

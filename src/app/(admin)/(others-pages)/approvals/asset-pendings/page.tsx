@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import { useAssetApprovals } from '@/hooks/api/useApprovals';
+import { useApprovalAccess } from '@/hooks/api/useApprovalAccess';
 import { useTranslation } from '@/context/LanguageContext';
 import ApprovalTabs from '@/components/approvals/ApprovalTabs';
 import RejectReasonModal from '@/components/approvals/RejectReasonModal';
@@ -25,6 +26,7 @@ import {
 
 export default function AssetPendingsPage() {
   const { t } = useTranslation();
+  const canApprove = useApprovalAccess('asset');
   const [status, setStatus] = useState<string>('pending');
   const [search, setSearch] = useState<string>('');
   const [page, setPage] = useState<number>(1);
@@ -48,6 +50,7 @@ export default function AssetPendingsPage() {
   });
 
   const handleApprove = async (item: AssetPending) => {
+    if (!canApprove) return;
     const confirmed = await alert.confirm(
       'Setujui Penambahan Aset?',
       `Aset "${item.name}" akan resmi masuk ke master data dan mendapatkan nomor aset permanen.`
@@ -63,7 +66,7 @@ export default function AssetPendingsPage() {
   };
 
   const handleRejectConfirm = async (reason: string) => {
-    if (!rejectItem) return;
+    if (!canApprove || !rejectItem) return;
     try {
       await reject({ id: rejectItem.id, reason });
       alert.success('Pengajuan aset berhasil ditolak.');
@@ -231,7 +234,7 @@ export default function AssetPendingsPage() {
                           <Eye className="w-4 h-4" />
                         </button>
 
-                        {item.status === 'pending' ? (
+                        {canApprove && item.status === 'pending' ? (
                           <>
                             <button
                               onClick={() => handleApprove(item)}
@@ -250,7 +253,7 @@ export default function AssetPendingsPage() {
                             </button>
                           </>
                         ) : (
-                          <span className="text-[11px] text-gray-400">
+                          item.status !== 'pending' && <span className="text-[11px] text-gray-400">
                             Diproses oleh {item.reviewer?.first_name || 'Admin'}
                           </span>
                         )}
@@ -283,19 +286,19 @@ export default function AssetPendingsPage() {
         isOpen={Boolean(selectedDetail)}
         item={selectedDetail}
         onClose={() => setSelectedDetail(null)}
-        onApprove={(item) => {
+        onApprove={canApprove ? (item) => {
           setSelectedDetail(null);
           handleApprove(item);
-        }}
-        onReject={(item) => {
+        } : undefined}
+        onReject={canApprove ? (item) => {
           setSelectedDetail(null);
           setRejectItem(item);
-        }}
+        } : undefined}
       />
 
       {/* Reject Modal */}
       <RejectReasonModal
-        isOpen={Boolean(rejectItem)}
+        isOpen={canApprove && Boolean(rejectItem)}
         title={rejectItem?.name || 'Aset'}
         onClose={() => setRejectItem(null)}
         onSubmit={handleRejectConfirm}

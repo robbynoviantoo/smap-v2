@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import { useBorrowApprovals } from '@/hooks/api/useApprovals';
+import { useApprovalAccess } from '@/hooks/api/useApprovalAccess';
 import { useTranslation } from '@/context/LanguageContext';
 import ApprovalTabs from '@/components/approvals/ApprovalTabs';
 import RejectReasonModal from '@/components/approvals/RejectReasonModal';
@@ -22,6 +23,7 @@ import {
 
 export default function BorrowPendingsPage() {
   const { t } = useTranslation();
+  const canApprove = useApprovalAccess('borrow');
   const [status, setStatus] = useState<string>('pending');
   const [page, setPage] = useState<number>(1);
   const [rejectItem, setRejectItem] = useState<BorrowPending | null>(null);
@@ -43,6 +45,7 @@ export default function BorrowPendingsPage() {
   });
 
   const handleApprove = async (item: BorrowPending) => {
+    if (!canApprove) return;
     const confirmed = await alert.confirm(
       'Setujui Peminjaman Aset?',
       `Aset "${item.asset?.name || 'Aset'}" akan ditandai sebagai "Dipinjam" dan dialokasikan untuk pemohon.`
@@ -58,7 +61,7 @@ export default function BorrowPendingsPage() {
   };
 
   const handleRejectConfirm = async (reason: string) => {
-    if (!rejectItem) return;
+    if (!canApprove || !rejectItem) return;
     try {
       await reject({ id: rejectItem.id, reason });
       alert.success('Pengajuan peminjaman berhasil ditolak.');
@@ -205,7 +208,7 @@ export default function BorrowPendingsPage() {
                           <Eye className="w-4 h-4" />
                         </button>
 
-                        {item.status === 'pending' ? (
+                        {canApprove && item.status === 'pending' ? (
                           <>
                             <button
                               onClick={() => handleApprove(item)}
@@ -224,7 +227,7 @@ export default function BorrowPendingsPage() {
                             </button>
                           </>
                         ) : (
-                          <span className="text-[11px] text-gray-400">
+                          item.status !== 'pending' && <span className="text-[11px] text-gray-400">
                             Diproses oleh {item.reviewer?.first_name || 'Admin'}
                           </span>
                         )}
@@ -257,19 +260,19 @@ export default function BorrowPendingsPage() {
         isOpen={Boolean(selectedDetail)}
         item={selectedDetail}
         onClose={() => setSelectedDetail(null)}
-        onApprove={(item) => {
+        onApprove={canApprove ? (item) => {
           setSelectedDetail(null);
           handleApprove(item);
-        }}
-        onReject={(item) => {
+        } : undefined}
+        onReject={canApprove ? (item) => {
           setSelectedDetail(null);
           setRejectItem(item);
-        }}
+        } : undefined}
       />
 
       {/* Reject Modal */}
       <RejectReasonModal
-        isOpen={Boolean(rejectItem)}
+        isOpen={canApprove && Boolean(rejectItem)}
         title={rejectItem?.asset?.name || 'Peminjaman Aset'}
         onClose={() => setRejectItem(null)}
         onSubmit={handleRejectConfirm}

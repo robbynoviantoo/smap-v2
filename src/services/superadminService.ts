@@ -1,6 +1,17 @@
 import apiClient from '@/lib/api-client';
 import { ApiResponse, User } from '@/types/api';
 
+export interface UserWritePayload {
+  first_name: string;
+  last_name?: string;
+  name?: string;
+  email: string;
+  no_handphone?: string;
+  roles: number[];
+  password?: string;
+  password_confirmation?: string;
+}
+
 export interface RoleItem {
   id: number;
   name: string;
@@ -63,12 +74,12 @@ export const superadminService = {
     return res.data;
   },
 
-  async createUser(data: Record<string, any>) {
+  async createUser(data: UserWritePayload) {
     const res = await apiClient.post<ApiResponse<User>>('/superadmin/users', data);
     return res.data;
   },
 
-  async updateUser(id: number | string, data: Record<string, any>) {
+  async updateUser(id: number | string, data: UserWritePayload) {
     const res = await apiClient.put<ApiResponse<User>>(`/superadmin/users/${id}`, data);
     return res.data;
   },

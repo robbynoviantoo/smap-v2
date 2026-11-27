@@ -3,7 +3,7 @@
 import { useBodyScrollLock } from "@/hooks/useBodyScrollLock";
 import React, { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { superadminService } from '@/services/superadminService';
+import { type UserWritePayload, superadminService } from '@/services/superadminService';
 import { useTranslation } from '@/context/LanguageContext';
 import TablePagination from '@/components/common/TablePagination';
 import { TableSkeleton } from '@/components/common/Skeleton';
@@ -38,7 +38,7 @@ export default function UsersManagementPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [noHandphone, setNoHandphone] = useState('');
-  const [selectedRoles, setSelectedRoles] = useState<string[]>([]);
+  const [selectedRoles, setSelectedRoles] = useState<number[]>([]);
   const [isSubmitting, setIsSubmitting] = useState(false);
   useBodyScrollLock(isModalOpen);
 
@@ -80,7 +80,7 @@ export default function UsersManagementPage() {
     setEmail(user.email || '');
     setPassword('');
     setNoHandphone(user.no_handphone || '');
-    setSelectedRoles(user.roles?.map((r) => r.name) || []);
+    setSelectedRoles(user.roles?.map((r) => r.id) || []);
     setIsModalOpen(true);
   };
 
@@ -93,7 +93,7 @@ export default function UsersManagementPage() {
 
     try {
       setIsSubmitting(true);
-      const payload: Record<string, any> = {
+      const payload: UserWritePayload = {
         first_name: firstName,
         last_name: lastName,
         name: `${firstName} ${lastName}`.trim(),
@@ -120,6 +120,7 @@ export default function UsersManagementPage() {
       }
 
       queryClient.invalidateQueries({ queryKey: ['superadmin', 'users'] });
+      queryClient.invalidateQueries({ queryKey: ['auth', 'me'] });
       setIsModalOpen(false);
     } catch (err: any) {
       alert.error(err.response?.data?.message || 'Gagal menyimpan pengguna.');
@@ -144,9 +145,9 @@ export default function UsersManagementPage() {
     }
   };
 
-  const toggleRoleSelection = (roleName: string) => {
+  const toggleRoleSelection = (roleId: number) => {
     setSelectedRoles((prev) =>
-      prev.includes(roleName) ? prev.filter((r) => r !== roleName) : [...prev, roleName]
+      prev.includes(roleId) ? prev.filter((r) => r !== roleId) : [...prev, roleId]
     );
   };
 
@@ -433,12 +434,13 @@ export default function UsersManagementPage() {
                 </label>
                 <div className="flex flex-wrap gap-2">
                   {availableRoles.map((r) => {
-                    const isSelected = selectedRoles.includes(r.name);
+                    const isSelected = selectedRoles.includes(r.id);
                     return (
                       <button
                         key={r.id}
                         type="button"
-                        onClick={() => toggleRoleSelection(r.name)}
+                        onClick={() => toggleRoleSelection(r.id)}
+                        aria-pressed={isSelected}
                         className={`px-3 py-1 text-xs font-semibold rounded-xl border transition-all ${
                           isSelected
                             ? 'bg-brand-50 border-brand-500 text-brand-600 dark:bg-brand-900/40 dark:text-brand-300'
